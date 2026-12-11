@@ -1531,7 +1531,7 @@ html,body,*{touch-action:manipulation}
 <script>
 (function(){
   var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
-  var IMG={protocol:'a/protocol.jpg?v=2',doctor:'a/doctor.jpg?v=2',vitamins:'a/vitamins.jpg?v=2',salmon:'a/salmon.jpg?v=2',breakfast:'a/breakfast.jpg?v=2',lunch:'a/lunch.jpg?v=2',plate:'a/plate.jpg?v=2',oats:'a/oats.jpg?v=2',yoghurt:'a/yoghurt.jpg?v=2',soup:'a/soup.jpg?v=2',sardines:'a/sardines.jpg?v=2',demo:'a/demo.jpg?v=2',rdl:'a/rdl.jpg?v=2',split:'a/split.jpg?v=2',bridge:'a/bridge.jpg?v=2',carry:'a/carry.jpg?v=2',walk:'a/walk.jpg?v=2',ride:'a/ride.jpg?v=2',robcoach:'a/robcoach.jpg?v=2',classv:'a/classv.jpg?v=2',steak:'a/steak.jpg?v=2',trapbar:'a/trapbar.jpg?v=2',squat:'a/squat.jpg?v=2',bench:'a/bench.jpg?v=2',pool:'a/pool.jpg?v=2',plan:'a/plan.jpg?v=2'};
+  var IMG={protocol:'a/protocol.jpg?v=2',doctor:'a/doctor.jpg?v=2',vitamins:'a/vitamins.jpg?v=2',salmon:'a/salmon.jpg?v=2',breakfast:'a/breakfast.jpg?v=2',lunch:'a/lunch.jpg?v=2',plate:'a/plate.jpg?v=2',oats:'a/oats.jpg?v=2',yoghurt:'a/yoghurt.jpg?v=2',soup:'a/soup.jpg?v=2',sardines:'a/sardines.jpg?v=2',demo:'a/demo.jpg?v=2',rdl:'a/rdl.jpg?v=2',split:'a/split.jpg?v=2',bridge:'a/bridge.jpg?v=2',carry:'a/carry.jpg?v=2',walk:'a/walk.jpg?v=2',ride:'a/ride.jpg?v=2',robcoach:'a/robcoach.jpg?v=2',classv:'a/classv.jpg?v=2',steak:'a/steak.jpg?v=2',trapbar:'a/trapbar.jpg?v=2',bench:'a/bench.jpg?v=2',pool:'a/pool.jpg?v=2',plan:'a/plan.jpg?v=2'};
   var CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
   var CHEV='<svg class="ico" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M9 6l6 6-6 6"/></svg>';
   function tick(k,label){return '<button class="tick" data-act="tick"'+(k?' data-sync="'+k+'"':'')+' aria-label="'+(label||'Mark done')+'">'+CHK+'</button>';}
@@ -1675,7 +1675,7 @@ html,body,*{touch-action:manipulation}
       {n:'Suitcase carry',r:'3 walks of 30 metres each side',c:'A heavy kettlebell in one hand. Stay tall, do not lean. Swap hands each walk.',sets:3,im:'carry',pos:'50% 40%'}]},
     {d:'Tuesday 3',n:'Lower body',k:'Strength',dur:'55 min',img:'trapbar',pos:'50% 45%',why:'Legs, hips and back. The big lifts that build strength and muscle together.',moves:[
       {n:'Trap bar deadlift',r:'4 sets of 5',c:'Stand in the middle of the bar. Hips back, flat back, eyes on the floor ahead. Push the floor away and stand tall.',sets:4,im:'trapbar',pos:'50% 45%'},
-      {n:'Back squat',r:'4 sets of 6',c:'Bar on your upper back, brace hard. Sit down between your heels to parallel, then drive up.',sets:4,im:'squat',pos:'50% 40%'},
+      {n:'Back squat',r:'4 sets of 6',c:'Bar on your upper back, brace hard. Sit down between your heels to parallel, then drive up.',sets:4,im:'demo',pos:'50% 40%'},
       {n:'Romanian deadlift',r:'3 sets of 8',c:'One heavy kettlebell, held in both hands. Soft knees, push your hips back until you feel your hamstrings, then stand tall.',sets:3,im:'rdl',pos:'50% 50%'},
       {n:'Split squat',r:'3 sets of 8 each leg',c:'A dumbbell in each hand. Long stance, back knee lowers straight down.',sets:3,im:'split',pos:'50% 50%'},
       {n:'Farmer carry',r:'3 walks of 30 metres',c:'A heavy kettlebell in each hand, shoulders down, walk tall and slow.',sets:3,im:'carry',pos:'50% 40%'}]},
@@ -1683,8 +1683,8 @@ html,body,*{touch-action:manipulation}
       {n:'Warm up',r:'5 minutes, easy',c:'Light gears, easy spin.',sets:1,t:1},
       {n:'Steady ride',r:'40 minutes, Zone 2',c:'You can talk in full sentences the whole time. Keep it flat or gently rolling.',sets:1,t:1},
       {n:'Cool down',r:'5 minutes, easy',c:'Spin easy and let your breathing settle.',sets:1,t:1}]},
-    {d:'Thursday 5',n:'Full body',k:'Strength',dur:'50 min',img:'squat',pos:'50% 40%',why:'One heavy lift for each part of you, a little lighter than Monday and Tuesday.',moves:[
-      {n:'Back squat',r:'3 sets of 5',c:'Bar on your upper back, brace hard. Sit to parallel, then drive up.',sets:3,im:'squat',pos:'50% 40%'},
+    {d:'Thursday 5',n:'Full body',k:'Strength',dur:'50 min',img:'demo',pos:'50% 40%',why:'One heavy lift for each part of you, a little lighter than Monday and Tuesday.',moves:[
+      {n:'Back squat',r:'3 sets of 5',c:'Bar on your upper back, brace hard. Sit to parallel, then drive up.',sets:3,im:'demo',pos:'50% 40%'},
       {n:'Incline dumbbell press',r:'3 sets of 8',c:'Feet flat, shoulder blades back. Lower to your chest, press straight up.',sets:3,im:'bench',pos:'50% 45%'},
       {n:'Romanian deadlift',r:'3 sets of 8',c:'Soft knees. Hips back until you feel your hamstrings, then stand tall.',sets:3,im:'rdl',pos:'50% 50%'},
       {n:'Chin-up',r:'3 sets of 6',c:'Pull your chest to the bar, lower all the way down.',sets:3},
