@@ -938,6 +938,11 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
 html,body,*{touch-action:manipulation}
 .composer input{font-size:16px}
 
+/* Marcus's letter (cream page): the Back box gets dark text; "See all markers" is a gold underlined link above the black button.
+   Same pattern as the recipe card's .shlink, in a deeper gold so 14px text reads on cream (4.7:1). */
+#s-reveal .btn-line{color:var(--charcoal);border-color:rgba(34,30,25,.35)}
+#s-reveal .lt-all{align-self:flex-start;font-size:14px;color:#8E6A2E;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:4px 0;margin:0 0 8px}
+
 /* John only: pen cartridges, injection-site tracker, shake row on Eat. Appended after plan.css. */
 .jx-pen{margin:8px 24px 0}
 .jx-cart{display:block;width:100%;text-align:left;padding:14px 0 16px;border-bottom:1px solid var(--line);color:var(--bone)}
@@ -966,8 +971,7 @@ html,body,*{touch-action:manipulation}
 .paper .jx-shake .t span{color:var(--muted-paper)}
 /* John's Today photo has a person in it: keep his head clear of the top edge */
 #s-today .t-hero img{object-position:50% 0%}
-/* letter page is cream: the outline button needs dark text (base shows bone on cream) */
-#s-reveal .btn-line{color:var(--charcoal);border-color:var(--line-paper)}
+/* letter Back box: its dark text now lives in the shared base (plan.css), so Claire gets it too */
 
 </style>
 </head>
@@ -1107,8 +1111,9 @@ html,body,*{touch-action:manipulation}
             <div class="sig"><img src="a/coachface.jpg?v=2" alt=""><div><b>Marcus</b><span>Your longevity coach</span></div></div>
           </div>
           <div class="stack ln" style="animation-delay:1.45s">
+            <button class="lt-all" data-go="results">See all 42 markers</button>
             <button class="btn btn-ink" data-go="book">Book your review with Marcus</button>
-            <button class="btn btn-line" data-go="results">See all 42 markers</button>
+            <button class="btn btn-line lt-back" data-act="back">Back</button>
           </div>
         </div>
       </section>
