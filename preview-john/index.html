@@ -969,8 +969,7 @@ html,body,*{touch-action:manipulation}
 .paper .jx-shake .kind{color:var(--gold);font-family:var(--display);font-style:italic;font-size:15px}
 .paper .jx-shake .t b{color:var(--charcoal)}
 .paper .jx-shake .t span{color:var(--muted-paper)}
-/* John's Today photo has a person in it: keep his head clear of the top edge */
-#s-today .t-hero img{object-position:50% 0%}
+/* Today and Treatment heroes use Claire's photos (Misha, 2026-12-11), so no John-only crop here */
 /* letter Back box: its dark text now lives in the shared base (plan.css), so Claire gets it too */
 
 </style>
@@ -1334,7 +1333,7 @@ html,body,*{touch-action:manipulation}
         <div class="hero m1-hero"><img src="a/robcoach.jpg?v=2" alt=""><div class="fade"></div>
           <div class="m1-head"><small>An 8-week block</small><h1>Strength and muscle</h1><div class="pby"><img src="a/robcoach.jpg?v=2" alt=""><span>By <b>Rob Keane</b>, strength coach</span></div></div>
         </div>
-        <div class="cnote"><img src="a/coachface.jpg?v=2" alt=""><div class="cn"><div class="by"><span><i class="nd"></i><b>Marcus</b>, your coach, 2 November</span><button data-go="coach">Reply</button></div><p class="q">&ldquo;Your trap bar deadlift is ready to go up. Try 102.5 kg today, and keep Wednesday&rsquo;s ride easy enough to talk the whole way.&rdquo;</p></div></div>
+        <div class="cnote"><img src="a/coachface.jpg?v=2" alt=""><div class="cn"><div class="by"><span><i class="nd"></i><b>Marcus</b>, your coach, 3 November</span><button data-go="coach">Reply</button></div><p class="q">&ldquo;Your trap bar deadlift is ready to go up. Try 102.5 kg today, and keep Wednesday&rsquo;s ride easy enough to talk the whole way.&rdquo;</p></div></div>
         <div class="tnow">
           <p class="k">Today&rsquo;s workout</p>
           <button class="tn" data-sess="1"><span class="tx"><b>Lower body</b><span>Strength, 55 min, 5 moves</span></span><svg class="ico" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -1378,7 +1377,7 @@ html,body,*{touch-action:manipulation}
           <a class="jrow" data-go="story"><div class="tx"><p class="k">Film</p><h4>Inside your blood panel, in four minutes</h4><p class="s">Dr Anna Reyes</p></div><div class="th"><img src="a/kitchen.jpg?v=2" alt=""><span class="play"><i><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></i></span></div></a>
           <a class="jrow" data-go="story"><div class="tx"><p class="k">Sleep</p><h4>Sleep is a skill. Here's how to practise it</h4><p class="s">5 minute read</p></div><div class="th"><img src="a/pool.jpg?v=2" alt=""></div></a>
           <a class="jrow" data-go="story"><div class="tx"><p class="k">Nutrition</p><h4>The longevity plate, made simple</h4><p class="s">3 minute read</p></div><div class="th"><img src="a/dinner.jpg?v=2" alt=""></div></a>
-          <a class="jrow" data-go="story" style="border-bottom:0"><div class="tx"><p class="k">Your treatment</p><h4>Your pen, step by step</h4><p class="s">Reviewed by the clinical team</p></div><div class="th"><img src="a/protocol.jpg?v=2" alt=""></div></a>
+          <a class="jrow" data-go="story" style="border-bottom:0"><div class="tx"><p class="k">Your treatment</p><h4>Your pen, step by step</h4><p class="s">Reviewed by the clinical team</p></div><div class="th"><img src="a/read.jpg?v=2" alt=""></div></a>
         </div>
       </section>
 
@@ -1532,7 +1531,7 @@ html,body,*{touch-action:manipulation}
 <script>
 (function(){
   var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
-  var IMG={protocol:'a/protocol.jpg?v=2',doctor:'a/doctor.jpg?v=2',vitamins:'a/vitamins.jpg?v=2',salmon:'a/salmon.jpg?v=2',breakfast:'a/breakfast.jpg?v=2',lunch:'a/lunch.jpg?v=2',plate:'a/plate.jpg?v=2',oats:'a/oats.jpg?v=2',yoghurt:'a/yoghurt.jpg?v=2',soup:'a/soup.jpg?v=2',sardines:'a/sardines.jpg?v=2',demo:'a/demo.jpg?v=2',rdl:'a/rdl.jpg?v=2',split:'a/split.jpg?v=2',bridge:'a/bridge.jpg?v=2',carry:'a/carry.jpg?v=2',walk:'a/walk.jpg?v=2',ride:'a/ride.jpg?v=2',robcoach:'a/robcoach.jpg?v=2',classv:'a/classv.jpg?v=2',steak:'a/steak.jpg?v=2',trapbar:'a/trapbar.jpg?v=2',squat:'a/squat.jpg?v=2',bench:'a/bench.jpg?v=2',pool:'a/pool.jpg?v=2'};
+  var IMG={protocol:'a/protocol.jpg?v=2',doctor:'a/doctor.jpg?v=2',vitamins:'a/vitamins.jpg?v=2',salmon:'a/salmon.jpg?v=2',breakfast:'a/breakfast.jpg?v=2',lunch:'a/lunch.jpg?v=2',plate:'a/plate.jpg?v=2',oats:'a/oats.jpg?v=2',yoghurt:'a/yoghurt.jpg?v=2',soup:'a/soup.jpg?v=2',sardines:'a/sardines.jpg?v=2',demo:'a/demo.jpg?v=2',rdl:'a/rdl.jpg?v=2',split:'a/split.jpg?v=2',bridge:'a/bridge.jpg?v=2',carry:'a/carry.jpg?v=2',walk:'a/walk.jpg?v=2',ride:'a/ride.jpg?v=2',robcoach:'a/robcoach.jpg?v=2',classv:'a/classv.jpg?v=2',steak:'a/steak.jpg?v=2',trapbar:'a/trapbar.jpg?v=2',squat:'a/squat.jpg?v=2',bench:'a/bench.jpg?v=2',pool:'a/pool.jpg?v=2',plan:'a/plan.jpg?v=2'};
   var CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
   var CHEV='<svg class="ico" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M9 6l6 6-6 6"/></svg>';
   function tick(k,label){return '<button class="tick" data-act="tick"'+(k?' data-sync="'+k+'"':'')+' aria-label="'+(label||'Mark done')+'">'+CHK+'</button>';}
@@ -1642,9 +1641,9 @@ html,body,*{touch-action:manipulation}
     mv:{k:'Morning stack, from Halden',img:'vitamins',n:'Multivitamin, one tablet',w:'With breakfast',why:'A simple base for the days your meals fall short. Dr Reyes chose this one for you.',note:'Take it with food, not on an empty stomach.',key:'v-am'},
     wh:{k:'Protein shake, from Saltgrass',img:'vitamins',n:'Whey protein, 40 g',w:'Two scoops, after training',why:'Two scoops in 300 ml of milk or water. Clara set your protein at about 160 g a day to back Rob&rsquo;s programme. Your shake covers 40 g of it.',note:'On rest days, have it with breakfast instead.',key:'v-pm'},
     cr:{k:'Protein shake, from Saltgrass',img:'vitamins',n:'Creatine, 5 g',w:'One scoop, in your shake',why:'Added by Dr Reyes in September, alongside Rob&rsquo;s heavier programme.',note:'Same time every day, training or not. It can lift creatinine a little on your blood tests, which Dr Reyes knows to expect.',key:'v-pm'},
-    e2:{k:'Peptide pen',img:'protocol',n:'BPC-157, 250 mcg',w:'Every morning before breakfast, under the skin of your belly',why:'Dr Reyes prescribed this in September, alongside your heavier training with Rob. It comes from your cartridge pen, already set to your dose, so there is nothing to measure.',note:'Use a new spot each morning. The site tracker on your Treatment page shows where to go next.',key:'p-e2'},
-    tb:{k:'Peptide pen',img:'protocol',n:'TB-500, 2 mg',w:'Monday and Thursday mornings, from the same pen',why:'Prescribed by Dr Reyes in September with your BPC-157. Twice a week, from its own cartridge.',note:'Thursday is a pen day and a box day. Your new cartridges arrive that morning.'},
-    rx:{k:'Testosterone therapy',img:'protocol',n:'Testosterone, 50 mg',w:'Tuesday, Thursday and Saturday at 7 pm, into your thigh or glute',why:'Dr Reyes started this in February, after two low results and the tiredness you told her about. She set it as three smaller doses a week, and checks your testosterone, haematocrit and PSA at every panel.',note:'Never change your dose without speaking to the care team. Use a new site each time, the tracker shows the next one.',key:'p-rx'}
+    e2:{k:'Peptide pen',img:'plan',n:'BPC-157, 250 mcg',w:'Every morning before breakfast, under the skin of your belly',why:'Dr Reyes prescribed this in September, alongside your heavier training with Rob. It comes from your cartridge pen, already set to your dose, so there is nothing to measure.',note:'Use a new spot each morning. The site tracker on your Treatment page shows where to go next.',key:'p-e2'},
+    tb:{k:'Peptide pen',img:'plan',n:'TB-500, 2 mg',w:'Monday and Thursday mornings, from the same pen',why:'Prescribed by Dr Reyes in September with your BPC-157. Twice a week, from its own cartridge.',note:'Thursday is a pen day and a box day. Your new cartridges arrive that morning.'},
+    rx:{k:'Testosterone therapy',img:'plan',n:'Testosterone, 50 mg',w:'Tuesday, Thursday and Saturday at 7 pm, into your thigh or glute',why:'Dr Reyes started this in February, after two low results and the tiredness you told her about. She set it as three smaller doses a week, and checks your testosterone, haematocrit and PSA at every panel.',note:'Never change your dose without speaking to the care team. Use a new site each time, the tracker shows the next one.',key:'p-rx'}
   };
   function whySheet(k){var d=WHY[k];
     var btn=d.key?'<button class="btn btn-bone'+(done[d.key]?' added':'')+'" data-eat="'+d.key+'">'+(done[d.key]?'Done for today':(d.key.charAt(0)==='v'?'Mark the stack as taken':'Mark as done'))+'</button>':'';
