@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -921,6 +921,23 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
 .paper .cnote .nd{background:var(--gold)}
 .paper .cnote .by button{color:#7A5A2B}.paper .cnote .nd{background:#9A7232}
 
+/* Back button at the foot of every card */
+.bsheet .btn-line{color:var(--charcoal);border-color:rgba(34,30,25,.35)}
+.bsheet.dark .btn-line{color:var(--bone);border-color:rgba(217,201,174,.55)}
+.bsheet .shback{margin-top:28px}
+.bsheet .btn+.shback,.bsheet .shbtns+.shback{margin-top:12px}
+.bsheet .shlink{display:block;margin-top:22px;font-size:14px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:4px 0}
+.bsheet .shlink+.btn{margin-top:18px}
+/* once scrolled, the grab bar gets its own strip so it never sits on the title */
+.bsheet .grab:before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--bone);box-shadow:0 1px 0 var(--line-paper);opacity:0;transition:opacity .2s;pointer-events:none}
+.bsheet.dark .grab:before{background:var(--night);box-shadow:0 1px 0 var(--line)}
+.bsheet.shscrolled .grab:before{opacity:1}
+.bsheet .grab i{z-index:1}
+
+/* no zoom: taps are only taps (stops iOS double-tap zoom), and every text box is 16px+ so focusing it never zooms */
+html,body,*{touch-action:manipulation}
+.composer input{font-size:16px}
+
 </style>
 </head>
 <body>
@@ -1470,9 +1487,14 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
   var CHEV='<svg class="ico" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M9 6l6 6-6 6"/></svg>';
   function tick(k,label){return '<button class="tick" data-act="tick"'+(k?' data-sync="'+k+'"':'')+' aria-label="'+(label||'Mark done')+'">'+CHK+'</button>';}
   var tt;function toast(m){var el=$('#ptoast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on')},2600);}
-  function openSheet(html,dark){$('#bsheetIn').innerHTML=html;var s=$('#bsheet');s.classList.toggle('dark',!!dark);s.scrollTop=0;s.classList.add('on');$('#bdim').classList.add('on');applyState();}
+  function openSheet(html,dark){$('#bsheetIn').innerHTML=html;var bd=$('#bsheetIn').querySelectorAll('.sh-body'),host=bd.length?bd[bd.length-1]:$('#bsheetIn');host.insertAdjacentHTML('beforeend','<button class="btn btn-line shback" data-shclose>Back</button>');var s=$('#bsheet');s.classList.toggle('dark',!!dark);s.classList.remove('shscrolled');s.scrollTop=0;s.classList.add('on');$('#bdim').classList.add('on');applyState();}
   function closeSheet(){$('#bsheet').classList.remove('on');$('#bdim').classList.remove('on');setTimeout(function(){if(!$('#bsheet').classList.contains('on')){$('#bsheet').classList.remove('over');$('#bdim').classList.remove('over');}},600);}
   $('#bsheetX').onclick=closeSheet;$('#bdim').onclick=closeSheet;
+  /* no zoom: block iOS pinch gestures */
+  ['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});});
+  /* Back at the foot of every card, and a solid strip behind the grab bar once the card is scrolled */
+  document.addEventListener('click',function(e){if(e.target.closest('[data-shclose]'))closeSheet();});
+  $('#bsheet').addEventListener('scroll',function(){this.classList.toggle('shscrolled',this.scrollTop>12);},{passive:true});
   function closeAll(){closeSheet();$('#sess').classList.remove('on');}
   function go(id){var a=document.createElement('a');a.setAttribute('data-go',id);a.style.display='none';$('#s-'+cur()).appendChild(a);a.click();a.remove();}
   function cur(){var s=$('.scr.on');return s?s.id.slice(2):'today';}
@@ -1559,7 +1581,7 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
   function recipe(k,el){
     var r=R[k],row=el&&el.closest('.row,.dz,.mrow'),tk=row&&row.querySelector('[data-sync]'),key=tk&&tk.dataset.sync,note=el&&el.dataset.note;
     var btn=key?'<button class="btn btn-ink'+(done[key]?' added':'')+'" data-eat="'+key+'">'+(done[key]?'Eaten':'Mark as eaten')+'</button>':'';
-    openSheet('<div class="sh-img"><img src="'+IMG[r.img]+'" alt=""></div><div class="sh-body"><h2>'+r.n+'</h2><p class="sub">'+(note?note+'. ':'')+r.s+'. A recipe by Tom Ashby.</p><h3>You need</h3><ul>'+r.i.map(function(x){return '<li>'+x[2]+(x[3]==='s'?'':', '+fmtQty(x[0],x[1]).replace(/^0\.5 /,'half ').replace(/^0\.5$/,'half'))+'</li>'}).join('')+'</ul><h3>Method</h3><ol>'+r.m.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol>'+btn+'<button class="btn btn-line" data-shop style="margin-top:10px">See the week&rsquo;s shopping list</button></div>');
+    openSheet('<div class="sh-img"><img src="'+IMG[r.img]+'" alt=""></div><div class="sh-body"><h2>'+r.n+'</h2><p class="sub">'+(note?note+'. ':'')+r.s+'. A recipe by Tom Ashby.</p><h3>You need</h3><ul>'+r.i.map(function(x){return '<li>'+x[2]+(x[3]==='s'?'':', '+fmtQty(x[0],x[1]).replace(/^0\.5 /,'half ').replace(/^0\.5$/,'half'))+'</li>'}).join('')+'</ul><h3>Method</h3><ol>'+r.m.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol><button class="shlink" data-shop>See the week&rsquo;s shopping list</button>'+btn+'</div>');
   }
 
   /* ---------- protocols and vitamins ---------- */
