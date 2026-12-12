@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -922,6 +922,64 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
 .paper .cnote .nd{background:var(--gold)}
 .paper .cnote .by button{color:#7A5A2B}.paper .cnote .nd{background:#9A7232}
 
+/* Back button at the foot of every card */
+.bsheet .btn-line{color:var(--charcoal);border-color:rgba(34,30,25,.35)}
+.bsheet.dark .btn-line{color:var(--bone);border-color:rgba(217,201,174,.55)}
+.bsheet .shback{margin-top:28px}
+.bsheet .btn+.shback,.bsheet .shbtns+.shback{margin-top:12px}
+.bsheet .shlink{display:block;margin-top:22px;font-size:14px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:4px 0}
+.bsheet .shlink+.btn{margin-top:18px}
+/* once scrolled, the grab bar gets its own strip so it never sits on the title */
+.bsheet .grab:before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--bone);box-shadow:0 1px 0 var(--line-paper);opacity:0;transition:opacity .2s;pointer-events:none}
+.bsheet.dark .grab:before{background:var(--night);box-shadow:0 1px 0 var(--line)}
+.bsheet.shscrolled .grab:before{opacity:1}
+.bsheet .grab i{z-index:1}
+
+/* no zoom: taps are only taps (stops iOS double-tap zoom), and every text box is 16px+ so focusing it never zooms */
+html,body,*{touch-action:manipulation}
+.composer input{font-size:16px}
+
+/* Marcus's letter (cream page): the Back box gets dark text; "See all markers" is a gold underlined link above the black button.
+   Same pattern as the recipe card's .shlink, in a deeper gold so 14px text reads on cream (4.7:1). */
+#s-reveal .btn-line{color:var(--charcoal);border-color:rgba(34,30,25,.35)}
+#s-reveal .lt-all{align-self:flex-start;font-size:14px;color:#8E6A2E;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:4px 0;margin:0 0 8px}
+
+/* On the House (all members, Misha 2026-12-12) */
+.oth{padding:40px 24px 8px}
+.oth-in{font-family:var(--display);font-style:italic;font-size:18px;color:var(--limestone);margin:-2px 0 18px}
+.oth-c{border-radius:18px;padding:20px 20px 18px;margin-bottom:12px;background:rgba(217,201,174,.07);border:1px solid rgba(201,168,110,.35)}
+.oth-c.ready{background:linear-gradient(160deg,rgba(176,138,76,.28),rgba(176,138,76,.08));border-color:rgba(201,168,110,.6)}
+.oth-st{display:block;font-size:12.5px;color:var(--gold-soft);margin-bottom:6px}
+.oth-c b{display:block;font-family:var(--display);font-weight:500;font-size:24px;line-height:1.1;color:var(--bone)}
+.oth-c p{font-size:14px;line-height:1.45;color:rgba(252,248,245,.78);margin:8px 0 16px}
+.oth-btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--gold);color:var(--night,#1A1714);font-size:14.5px;font-weight:500}
+.oth-btn.line{background:none;border:1px solid var(--gold-soft);color:var(--bone)}
+.oth-ok{display:block;font-size:13.5px;color:var(--gold-soft)}
+.oth-r{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.oth-r i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;border:1.5px solid var(--gold-soft)}
+.oth-r b{display:block;font-size:15.5px;font-weight:500;color:var(--bone)}
+.oth-r span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.oth-r:not(.done) b{color:rgba(252,248,245,.7)}
+
+/* On the House refinements */
+.oth .sec{font-size:30px}
+.oth-in{margin:0 0 20px}
+.oth-c b{font-size:22px}
+.oth-c.inv{border-color:rgba(217,201,174,.18)}
+.oth-c.inv .oth-st{color:var(--muted)}
+.oth-ok{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.45;color:var(--bone);padding:10px 0 2px}
+.oth-ok i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1A1714;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.oth-h{font-family:var(--display);font-style:italic;font-weight:400;font-size:18px;color:var(--limestone);margin:28px 0 2px}
+.oth-l{margin-top:0}
+.oth-r b{font-family:var(--display);font-size:19px;font-weight:500}
+.oth-r span{line-height:1.4}
+.oth-r.done i{background:none;border-color:var(--gold-soft);position:relative}
+.oth-r.done i::after{content:"";position:absolute;left:3px;top:1px;width:3px;height:5.5px;border:solid var(--gold-soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.oth-r:not(.done) i{border-style:dashed;border-color:var(--muted)}
+.oth{padding-bottom:28px}
+.oth-ok{min-height:42px}
+.oth-r:not(.done) i{border-width:1.5px;width:12px;height:12px}
+
 </style>
 </head>
 <body>
@@ -1057,8 +1115,9 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
             <div class="sig"><img src="a/coachface.jpg?v=2" alt=""><div><b>Marcus</b><span>Your longevity coach</span></div></div>
           </div>
           <div class="stack ln" style="animation-delay:1.3s">
+            <button class="lt-all" data-go="results">See all 42 markers</button>
             <button class="btn btn-ink" data-go="book">Book your review with Marcus</button>
-            <button class="btn btn-line" data-go="results">See all 42 markers</button>
+            <button class="btn btn-line lt-back" data-act="back">Back</button>
           </div>
         </div>
       </section>
@@ -1347,6 +1406,27 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
           <div class="u"><div class="top"><span>Messages with your coach</span><b>Unlimited</b></div></div>
           <div class="u" style="border-bottom:0"><div class="top"><span>The Journal</span><b>Full access</b></div></div>
         </div>
+        <div class="oth">
+          <h2 class="sec">On the House</h2>
+          <p class="oth-in">Small thank-yous, for being part of the House.</p>
+          <div class="oth-c ready">
+            <span class="oth-st">Ready for you</span>
+            <b>Lunch, with our compliments</b>
+            <p>A table for two at one of our partner restaurants. The bill is ours.</p>
+            <button class="oth-btn" onclick="this.parentNode.querySelector('.oth-st').textContent='Requested';this.outerHTML='&lt;span class=&quot;oth-ok&quot;&gt;&lt;i&gt;&amp;#10003;&lt;/i&gt;We&amp;rsquo;ll message you with a time.&lt;/span&gt;'">Book it</button>
+          </div>
+          <div class="oth-c inv">
+            <span class="oth-st">Your invitation</span>
+            <b>A seat at our table</b>
+            <p>A small dinner for members, with a guest speaker from the world of longevity. Thursday 4 February, eight places.</p>
+            <button class="oth-btn line" onclick="this.parentNode.querySelector('.oth-st').textContent='You are coming';this.outerHTML='&lt;span class=&quot;oth-ok&quot;&gt;&lt;i&gt;&amp;#10003;&lt;/i&gt;Your seat is saved.&lt;/span&gt;'">I&rsquo;ll be there</button>
+          </div>
+          <h3 class="oth-h">Your year so far</h3><div class="oth-l">
+            <div class="oth-r done"><i></i><div><b>An afternoon to recover</b><span>Unlocked at 3 months. Enjoyed in June.</span></div></div>
+            <div class="oth-r done"><i></i><div><b>Your DEXA scan</b><span>Unlocked at 6 months. Done in August. See it in your Results.</span></div></div>
+            <div class="oth-r"><i></i><div><b>An hour with a specialist</b><span>Sleep, running or strength. Rob will set it up. Unlocks at 12 months, in February.</span></div></div>
+          </div>
+        </div>
         <div class="t-block conn">
           <h2 class="sec">Connected</h2>
           <div class="row"><div class="main"><div class="t">Your pathology lab</div><div class="s ok">Results load automatically</div></div></div>
@@ -1471,9 +1551,14 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
   var CHEV='<svg class="ico" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M9 6l6 6-6 6"/></svg>';
   function tick(k,label){return '<button class="tick" data-act="tick"'+(k?' data-sync="'+k+'"':'')+' aria-label="'+(label||'Mark done')+'">'+CHK+'</button>';}
   var tt;function toast(m){var el=$('#ptoast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('on')},2600);}
-  function openSheet(html,dark){$('#bsheetIn').innerHTML=html;var s=$('#bsheet');s.classList.toggle('dark',!!dark);s.scrollTop=0;s.classList.add('on');$('#bdim').classList.add('on');applyState();}
+  function openSheet(html,dark){$('#bsheetIn').innerHTML=html;var bd=$('#bsheetIn').querySelectorAll('.sh-body'),host=bd.length?bd[bd.length-1]:$('#bsheetIn');host.insertAdjacentHTML('beforeend','<button class="btn btn-line shback" data-shclose>Back</button>');var s=$('#bsheet');s.classList.toggle('dark',!!dark);s.classList.remove('shscrolled');s.scrollTop=0;s.classList.add('on');$('#bdim').classList.add('on');applyState();}
   function closeSheet(){$('#bsheet').classList.remove('on');$('#bdim').classList.remove('on');setTimeout(function(){if(!$('#bsheet').classList.contains('on')){$('#bsheet').classList.remove('over');$('#bdim').classList.remove('over');}},600);}
   $('#bsheetX').onclick=closeSheet;$('#bdim').onclick=closeSheet;
+  /* no zoom: block iOS pinch gestures */
+  ['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});});
+  /* Back at the foot of every card, and a solid strip behind the grab bar once the card is scrolled */
+  document.addEventListener('click',function(e){if(e.target.closest('[data-shclose]'))closeSheet();});
+  $('#bsheet').addEventListener('scroll',function(){this.classList.toggle('shscrolled',this.scrollTop>12);},{passive:true});
   function closeAll(){closeSheet();$('#sess').classList.remove('on');}
   function go(id){var a=document.createElement('a');a.setAttribute('data-go',id);a.style.display='none';$('#s-'+cur()).appendChild(a);a.click();a.remove();}
   function cur(){var s=$('.scr.on');return s?s.id.slice(2):'today';}
@@ -1560,7 +1645,7 @@ body.m .sess .x{top:calc(env(safe-area-inset-top) + 12px)}
   function recipe(k,el){
     var r=R[k],row=el&&el.closest('.row,.dz,.mrow'),tk=row&&row.querySelector('[data-sync]'),key=tk&&tk.dataset.sync,note=el&&el.dataset.note;
     var btn=key?'<button class="btn btn-ink'+(done[key]?' added':'')+'" data-eat="'+key+'">'+(done[key]?'Eaten':'Mark as eaten')+'</button>':'';
-    openSheet('<div class="sh-img"><img src="'+IMG[r.img]+'" alt=""></div><div class="sh-body"><h2>'+r.n+'</h2><p class="sub">'+(note?note+'. ':'')+r.s+'. A recipe by Tom Ashby.</p><h3>You need</h3><ul>'+r.i.map(function(x){return '<li>'+x[2]+(x[3]==='s'?'':', '+fmtQty(x[0],x[1]).replace(/^0\.5 /,'half ').replace(/^0\.5$/,'half'))+'</li>'}).join('')+'</ul><h3>Method</h3><ol>'+r.m.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol>'+btn+'<button class="btn btn-line" data-shop style="margin-top:10px">See the week&rsquo;s shopping list</button></div>');
+    openSheet('<div class="sh-img"><img src="'+IMG[r.img]+'" alt=""></div><div class="sh-body"><h2>'+r.n+'</h2><p class="sub">'+(note?note+'. ':'')+r.s+'. A recipe by Tom Ashby.</p><h3>You need</h3><ul>'+r.i.map(function(x){return '<li>'+x[2]+(x[3]==='s'?'':', '+fmtQty(x[0],x[1]).replace(/^0\.5 /,'half ').replace(/^0\.5$/,'half'))+'</li>'}).join('')+'</ul><h3>Method</h3><ol>'+r.m.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol><button class="shlink" data-shop>See the week&rsquo;s shopping list</button>'+btn+'</div>');
   }
 
   /* ---------- protocols and vitamins ---------- */

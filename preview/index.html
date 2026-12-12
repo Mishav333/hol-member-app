@@ -943,6 +943,42 @@ html,body,*{touch-action:manipulation}
 #s-reveal .btn-line{color:var(--charcoal);border-color:rgba(34,30,25,.35)}
 #s-reveal .lt-all{align-self:flex-start;font-size:14px;color:#8E6A2E;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:4px 0;margin:0 0 8px}
 
+/* On the House (all members, Misha 2026-12-12) */
+.oth{padding:40px 24px 8px}
+.oth-in{font-family:var(--display);font-style:italic;font-size:18px;color:var(--limestone);margin:-2px 0 18px}
+.oth-c{border-radius:18px;padding:20px 20px 18px;margin-bottom:12px;background:rgba(217,201,174,.07);border:1px solid rgba(201,168,110,.35)}
+.oth-c.ready{background:linear-gradient(160deg,rgba(176,138,76,.28),rgba(176,138,76,.08));border-color:rgba(201,168,110,.6)}
+.oth-st{display:block;font-size:12.5px;color:var(--gold-soft);margin-bottom:6px}
+.oth-c b{display:block;font-family:var(--display);font-weight:500;font-size:24px;line-height:1.1;color:var(--bone)}
+.oth-c p{font-size:14px;line-height:1.45;color:rgba(252,248,245,.78);margin:8px 0 16px}
+.oth-btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--gold);color:var(--night,#1A1714);font-size:14.5px;font-weight:500}
+.oth-btn.line{background:none;border:1px solid var(--gold-soft);color:var(--bone)}
+.oth-ok{display:block;font-size:13.5px;color:var(--gold-soft)}
+.oth-r{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.oth-r i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;border:1.5px solid var(--gold-soft)}
+.oth-r b{display:block;font-size:15.5px;font-weight:500;color:var(--bone)}
+.oth-r span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.oth-r:not(.done) b{color:rgba(252,248,245,.7)}
+
+/* On the House refinements */
+.oth .sec{font-size:30px}
+.oth-in{margin:0 0 20px}
+.oth-c b{font-size:22px}
+.oth-c.inv{border-color:rgba(217,201,174,.18)}
+.oth-c.inv .oth-st{color:var(--muted)}
+.oth-ok{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.45;color:var(--bone);padding:10px 0 2px}
+.oth-ok i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1A1714;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.oth-h{font-family:var(--display);font-style:italic;font-weight:400;font-size:18px;color:var(--limestone);margin:28px 0 2px}
+.oth-l{margin-top:0}
+.oth-r b{font-family:var(--display);font-size:19px;font-weight:500}
+.oth-r span{line-height:1.4}
+.oth-r.done i{background:none;border-color:var(--gold-soft);position:relative}
+.oth-r.done i::after{content:"";position:absolute;left:3px;top:1px;width:3px;height:5.5px;border:solid var(--gold-soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.oth-r:not(.done) i{border-style:dashed;border-color:var(--muted)}
+.oth{padding-bottom:28px}
+.oth-ok{min-height:42px}
+.oth-r:not(.done) i{border-width:1.5px;width:12px;height:12px}
+
 </style>
 </head>
 <body>
@@ -1368,6 +1404,27 @@ html,body,*{touch-action:manipulation}
           <div class="u"><div class="top"><span>Sessions with Marcus</span><b>9 of 12</b></div><div class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div><p class="s">3 left before February</p></div>
           <div class="u"><div class="top"><span>Messages with your coach</span><b>Unlimited</b></div></div>
           <div class="u" style="border-bottom:0"><div class="top"><span>The Journal</span><b>Full access</b></div></div>
+        </div>
+        <div class="oth">
+          <h2 class="sec">On the House</h2>
+          <p class="oth-in">Small thank-yous, for being part of the House.</p>
+          <div class="oth-c ready">
+            <span class="oth-st">Ready for you</span>
+            <b>Lunch, with our compliments</b>
+            <p>A table for two at one of our partner restaurants. The bill is ours.</p>
+            <button class="oth-btn" onclick="this.parentNode.querySelector('.oth-st').textContent='Requested';this.outerHTML='&lt;span class=&quot;oth-ok&quot;&gt;&lt;i&gt;&amp;#10003;&lt;/i&gt;We&amp;rsquo;ll message you with a time.&lt;/span&gt;'">Book it</button>
+          </div>
+          <div class="oth-c inv">
+            <span class="oth-st">Your invitation</span>
+            <b>A seat at our table</b>
+            <p>A small dinner for members, with a guest speaker from the world of longevity. Thursday 4 February, eight places.</p>
+            <button class="oth-btn line" onclick="this.parentNode.querySelector('.oth-st').textContent='You are coming';this.outerHTML='&lt;span class=&quot;oth-ok&quot;&gt;&lt;i&gt;&amp;#10003;&lt;/i&gt;Your seat is saved.&lt;/span&gt;'">I&rsquo;ll be there</button>
+          </div>
+          <h3 class="oth-h">Your year so far</h3><div class="oth-l">
+            <div class="oth-r done"><i></i><div><b>An afternoon to recover</b><span>Unlocked at 3 months. Enjoyed in June.</span></div></div>
+            <div class="oth-r done"><i></i><div><b>Your DEXA scan</b><span>Unlocked at 6 months. Done in August. See it in your Results.</span></div></div>
+            <div class="oth-r"><i></i><div><b>An hour with a specialist</b><span>Sleep, running or strength. Rob will set it up. Unlocks at 12 months, in February.</span></div></div>
+          </div>
         </div>
         <div class="t-block conn">
           <h2 class="sec">Connected</h2>
